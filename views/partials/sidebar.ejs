@@ -1,0 +1,80 @@
+<aside class="sidebar" id="sidebar" aria-label="Main navigation">
+  <div class="sidebar__header">
+    <div class="logo">
+      <div class="logo__mark">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 9L7 13L15 5" stroke="#0a0a0f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo__name" style="font-size:15px">forge</div>
+        <div class="mono" style="font-size:9px;color:var(--muted);margin-top:1px">admin panel</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar__nav">
+    <div class="sidebar__section-label">Overview</div>
+    <a href="/panel/dashboard" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="8.5" y="1" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="1" y="8.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+        <rect x="8.5" y="8.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      Dashboard
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M2 11L5.5 7L8.5 9.5L12.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Analytics
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <circle cx="5.5" cy="4.5" r="2.8" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M1 13c0-2.4 2-4 4.5-4s4.5 1.6 4.5 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M11 7c1.4 0 3 .9 3 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="11.5" cy="4" r="1.8" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      Members
+    </a>
+    <div class="sidebar__section-label" style="margin-top:6px">System</div>
+    <a href="#" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <circle cx="7.5" cy="7.5" r="2.2" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M7.5 1v1.8M7.5 12.2V14M1 7.5h1.8M12.2 7.5H14M2.8 2.8l1.3 1.3M10.9 10.9l1.3 1.3M2.8 12.2l1.3-1.3M10.9 4.1l1.3-1.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Settings
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M2 4h11M2 7.5h7M2 11h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Logs
+    </a>
+    <a href="#" class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M7.5 1L9.3 5.6H14L10.5 8.7L11.8 13.5L7.5 10.8L3.2 13.5L4.5 8.7L1 5.6H5.7Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      Integrations
+    </a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__user" style="background:rgba(200,255,0,0.06);border:1px solid rgba(200,255,0,0.12)">
+      <a href="/panel/profile" class="avatar" style="background:linear-gradient(135deg,var(--violet),var(--rose))">
+        <img src="<%= member.avatar %>" alt=""/>
+      </a>
+      <a href="/panel/profile" class="sidebar__user-info">
+        <div class="sidebar__user-name"><%= member.fullName || member.handle %></div>
+        <div class="sidebar__user-plan">Pro plan</div>
+      </a>
+      <a href="/account/logout" class="sidebar__user-action" title="Sign out">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M5 2H2v10h3M9 4l3 3-3 3M12 7H5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</aside>

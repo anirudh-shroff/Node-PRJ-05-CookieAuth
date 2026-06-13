@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forge — Profile</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+      <%- include('../partials/sidebar', { member }) %>
+
+      <div class="main">
+        <%- include('../partials/topbar', { member, breadcrumb: member.fullName || member.handle }) %>
+
+        <div class="page-content">
+          <%- include('../partials/profileHeader', { member }) %>
+
+          <!-- TABS -->
+          <div class="profile-tabs anim-fade-up anim-delay-1" role="tablist">
+            <button class="profile-tab profile-tab--active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+            <a href="/account/updatePassword" class="profile-tab" role="tab">Password</a>
+            <button class="profile-tab" role="tab" data-tab="billing">Billing</button>
+            <button class="profile-tab" role="tab" data-tab="activity">Activity</button>
+          </div>
+
+          <!-- TAB: OVERVIEW -->
+          <div id="tab-overview" role="tabpanel">
+            <div style="display:grid;grid-template-columns:1fr;gap:16px">
+              <div class="card anim-fade-up anim-delay-2">
+                <div class="section-hd">
+                  <span class="section-title">Personal information</span>
+                  <button id="editBtn" class="btn btn-ghost btn--xs">Edit</button>
+                </div>
+                <form class="info-grid" action="/panel/profile/update" method="post">
+                  <div class="info-row">
+                    <label for="fullName" class="info-row__label">Full name</label>
+                    <input type="text" readonly id="fullName" name="fullName" class="info-row__value" value="<%= member.fullName || 'N/A' %>"/>
+                  </div>
+                  <div class="info-row">
+                    <label for="handle" class="info-row__label">Handle</label>
+                    <input type="text" readonly id="handle" name="handle" class="info-row__value info-row__value--mono" value="<%= member.handle %>"/>
+                  </div>
+                  <div class="info-row">
+                    <label for="email" class="info-row__label">Email</label>
+                    <input type="text" readonly id="email" name="email" class="info-row__value info-row__value--mono" value="<%= member.email %>"/>
+                  </div>
+                  <div class="info-row">
+                    <label for="phone" class="info-row__label">Phone</label>
+                    <input type="text" readonly id="phone" name="phone" class="info-row__value info-row__value--mono" value="<%= member.phone || 'N/A' %>"/>
+                  </div>
+                  <div class="info-row">
+                    <label for="location" class="info-row__label">Location</label>
+                    <input type="text" readonly id="location" name="location" class="info-row__value" value="<%= member.location || 'N/A' %>"/>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="bio">Bio</label>
+                    <textarea readonly class="field info-row__value" id="bio" name="bio" rows="3" placeholder="Write a short bio…"><%= member.bio || 'N/A' %></textarea>
+                  </div>
+                  <div class="mt-14">
+                    <button id="saveBtn" class="btn btn-acid btn--sm" type="submit" hidden>Save changes</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card anim-fade-up anim-delay-2">
+                <div class="section-title mb-16">Usage this month</div>
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                      <span style="font-size:12px;color:var(--text)">API calls</span>
+                      <span class="mono" style="font-size:11px;color:var(--white)">48,291 / 100k</span>
+                    </div>
+                    <div class="progress"><div class="progress__fill progress__fill--acid" style="width:48%"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                      <span style="font-size:12px;color:var(--text)">Storage</span>
+                      <span class="mono" style="font-size:11px;color:var(--white)">8.3 GB / 20 GB</span>
+                    </div>
+                    <div class="progress"><div class="progress__fill progress__fill--violet" style="width:41%"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                      <span style="font-size:12px;color:var(--text)">Team seats</span>
+                      <span class="mono" style="font-size:11px;color:var(--white)">3 / 5</span>
+                    </div>
+                    <div class="progress"><div class="progress__fill progress__fill--cyan" style="width:60%"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+                      <span style="font-size:12px;color:var(--text)">Bandwidth</span>
+                      <span class="mono" style="font-size:11px;color:var(--amber)">92 GB / 100 GB</span>
+                    </div>
+                    <div class="progress"><div class="progress__fill" style="width:92%;background:var(--amber)"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card anim-fade-up anim-delay-3">
+                <div class="section-title mb-14">Role &amp; permissions</div>
+                <div style="display:flex;flex-direction:column;gap:9px">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:12px;color:var(--text)">Workspace role</span>
+                    <span class="badge badge--acid"><%= member.role %></span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:12px;color:var(--text)">Billing access</span>
+                    <span class="badge badge--green">Full</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:12px;color:var(--text)">API access</span>
+                    <span class="badge badge--green">Full</span>
+                  </div>
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:12px;color:var(--text)">Member management</span>
+                    <span class="badge badge--green">Full</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card anim-fade-up anim-delay-4">
+                <div class="section-title mb-14">Preferences</div>
+                <div style="display:flex;flex-direction:column;gap:11px">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:12px;color:var(--text)">Email notifications</span>
+                    <div class="toggle toggle--on"><div class="toggle__thumb"></div></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:12px;color:var(--text)">Slack alerts</span>
+                    <div class="toggle toggle--on"><div class="toggle__thumb"></div></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:12px;color:var(--text)">Marketing emails</span>
+                    <div class="toggle"><div class="toggle__thumb"></div></div>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <span style="font-size:12px;color:var(--text)">Two-factor auth</span>
+                    <div class="toggle toggle--on"><div class="toggle__thumb"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+      const editBtn = document.getElementById('editBtn');
+      const saveBtn = document.getElementById('saveBtn');
+      const inputs = document.querySelectorAll('.info-row__value');
+
+      editBtn.addEventListener('click', () => {
+        inputs.forEach(input => {
+          input.removeAttribute('readonly');
+          input.classList.add('active-input');
+        });
+        editBtn.hidden = true;
+        saveBtn.hidden = false;
+      });
+
+      saveBtn.addEventListener('click', () => {
+        inputs.forEach(input => {
+          input.setAttribute('readonly', true);
+          input.classList.remove('active-input');
+        });
+        saveBtn.hidden = true;
+        editBtn.hidden = false;
+      });
+    </script>
+  </body>
+</html>

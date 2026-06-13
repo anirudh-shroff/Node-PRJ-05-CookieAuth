@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forge — Dashboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+      <%- include('../partials/sidebar', { member }) %>
+
+      <div class="main">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <div class="topbar__search">
+            <div class="field-icon-wrap">
+              <svg class="field-icon" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <circle cx="5.5" cy="5.5" r="4" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M9 9l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <input class="field" type="search" placeholder="Search anything…" style="height:34px;font-size:12px;border-radius:var(--radius-sm)" aria-label="Search"/>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <div class="live-chip"><div class="live-dot"></div><span>LIVE</span></div>
+            <button class="topbar__icon-btn" aria-label="Notifications">
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path d="M7.5 1.5C5.2 1.5 3.2 3.5 3.2 5.8c0 2.8-1.5 4.7-1.5 4.7h11.6s-1.5-1.9-1.5-4.7c0-2.3-2-4.3-4.3-4.3z" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M6 12c0 .8.7 1.4 1.5 1.4S9 12.8 9 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <div class="notif-dot"></div>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-content">
+          <div class="page-hd anim-fade-up">
+            <h1 class="page-hd__title">Good morning, <%= member.fullName %> 👋</h1>
+            <p class="page-hd__sub">Thursday, March 26 · 24 events today</p>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="grid-4 mb-16">
+            <div class="card anim-fade-up anim-delay-1" data-accent="acid">
+              <div class="stat-label">Revenue <span class="badge badge--green">+12.4%</span></div>
+              <div class="stat-value">$84,291</div>
+              <div class="spark">
+                <div class="spark__bar spark__bar--acid" style="height:40%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:60%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:45%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:78%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:62%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:88%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:70%"></div>
+                <div class="spark__bar spark__bar--acid" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="card anim-fade-up anim-delay-2" data-accent="violet">
+              <div class="stat-label">Members <span class="badge badge--green">+8.1%</span></div>
+              <div class="stat-value">12,847</div>
+              <div class="spark">
+                <div class="spark__bar spark__bar--violet" style="height:50%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:70%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:54%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:84%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:60%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:76%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:90%"></div>
+                <div class="spark__bar spark__bar--violet" style="height:100%"></div>
+              </div>
+            </div>
+            <div class="card anim-fade-up anim-delay-3" data-accent="rose">
+              <div class="stat-label">Churn rate <span class="badge badge--rose">+1.2%</span></div>
+              <div class="stat-value">2.4%</div>
+              <div class="spark">
+                <div class="spark__bar spark__bar--rose" style="height:60%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:42%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:55%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:70%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:50%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:65%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:80%"></div>
+                <div class="spark__bar spark__bar--rose" style="height:75%"></div>
+              </div>
+            </div>
+            <div class="card anim-fade-up anim-delay-4" data-accent="cyan">
+              <div class="stat-label">Uptime <span class="badge badge--green">99.98%</span></div>
+              <div class="stat-value">99.98%</div>
+              <div class="uptime-ticks">
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--warn"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+                <div class="uptime-tick uptime-tick--ok"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CHARTS ROW -->
+          <div class="grid-chart mb-16">
+            <div class="card anim-fade-up anim-delay-1">
+              <div class="section-hd">
+                <span class="section-title">Revenue · 7 days</span>
+                <div style="display:flex;gap:5px">
+                  <button class="btn btn-ghost btn--xs">1W</button>
+                  <button class="btn btn-ghost btn--xs" style="border-color:var(--acid);color:var(--acid)">1M</button>
+                  <button class="btn btn-ghost btn--xs">3M</button>
+                </div>
+              </div>
+              <svg class="chart-svg" viewBox="0 0 300 110" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c8ff00" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#c8ff00" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0,75 C28,70 48,85 68,56 S108,18 138,28 S186,65 218,38 S266,12 300,22 L300,110 L0,110 Z" fill="url(#revGrad)"/>
+                <path d="M0,75 C28,70 48,85 68,56 S108,18 138,28 S186,65 218,38 S266,12 300,22" fill="none" stroke="#c8ff00" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="300" cy="22" r="3.5" fill="#c8ff00"/>
+                <circle cx="300" cy="22" r="6" fill="rgba(200,255,0,0.15)"/>
+                <line x1="0" y1="110" x2="300" y2="110" stroke="#2e2e42" stroke-width="0.8"/>
+                <text x="0" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Mon</text>
+                <text x="40" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Tue</text>
+                <text x="82" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Wed</text>
+                <text x="125" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Thu</text>
+                <text x="168" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Fri</text>
+                <text x="210" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Sat</text>
+                <text x="254" y="109" fill="#5a5a7a" font-size="8" font-family="DM Mono, monospace">Sun</text>
+              </svg>
+            </div>
+
+            <div class="card anim-fade-up anim-delay-2">
+              <div class="section-hd">
+                <span class="section-title">New signups</span>
+                <span class="badge badge--green">+24 today</span>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:8px;height:96px;padding-top:10px">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">14</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:28%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">M</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">22</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:44%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">T</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">18</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:36%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">W</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--acid)">24</span>
+                  <div style="width:100%;background:var(--acid);border-radius:3px 3px 0 0;height:48%"></div>
+                  <span class="mono" style="font-size:9px;color:var(--acid)">T</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">38</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:76%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">F</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">50</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:100%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">S</span>
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1">
+                  <span class="mono" style="font-size:9px;color:var(--muted)">42</span>
+                  <div style="width:100%;background:var(--violet);border-radius:3px 3px 0 0;height:84%;opacity:0.7"></div>
+                  <span class="mono" style="font-size:9px;color:var(--muted)">S</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card anim-fade-up anim-delay-3">
+              <div class="section-title mb-16">Traffic sources</div>
+              <div style="display:flex;gap:18px;align-items:center">
+                <svg width="86" height="86" viewBox="0 0 86 86" style="transform:rotate(-90deg);flex-shrink:0">
+                  <circle cx="43" cy="43" r="34" fill="none" stroke="#2e2e42" stroke-width="9"/>
+                  <circle cx="43" cy="43" r="34" fill="none" stroke="#c8ff00" stroke-width="9" stroke-dasharray="128 214" stroke-dashoffset="0" stroke-linecap="round"/>
+                  <circle cx="43" cy="43" r="34" fill="none" stroke="#7c5cfc" stroke-width="9" stroke-dasharray="51 291" stroke-dashoffset="-128" stroke-linecap="round"/>
+                  <circle cx="43" cy="43" r="34" fill="none" stroke="#00d4c8" stroke-width="9" stroke-dasharray="26 316" stroke-dashoffset="-179" stroke-linecap="round"/>
+                  <circle cx="43" cy="43" r="34" fill="none" stroke="#ff4d6d" stroke-width="9" stroke-dasharray="9 333" stroke-dashoffset="-205" stroke-linecap="round"/>
+                </svg>
+                <div style="display:flex;flex-direction:column;gap:9px;flex:1">
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:7px;height:7px;border-radius:2px;background:var(--acid)"></div>
+                      <span style="font-size:11px;color:var(--text)">Organic</span>
+                    </div>
+                    <span class="mono" style="font-size:11px;color:var(--white)">60%</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:7px;height:7px;border-radius:2px;background:var(--violet)"></div>
+                      <span style="font-size:11px;color:var(--text)">Paid</span>
+                    </div>
+                    <span class="mono" style="font-size:11px;color:var(--white)">24%</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:7px;height:7px;border-radius:2px;background:var(--cyan)"></div>
+                      <span style="font-size:11px;color:var(--text)">Referral</span>
+                    </div>
+                    <span class="mono" style="font-size:11px;color:var(--white)">12%</span>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;align-items:center">
+                    <div style="display:flex;align-items:center;gap:6px">
+                      <div style="width:7px;height:7px;border-radius:2px;background:var(--rose)"></div>
+                      <span style="font-size:11px;color:var(--text)">Social</span>
+                    </div>
+                    <span class="mono" style="font-size:11px;color:var(--white)">4%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW -->
+          <div class="grid-bottom">
+            <div class="card anim-fade-up anim-delay-1">
+              <div class="section-hd">
+                <span class="section-title">Recent members</span>
+                <a href="#" class="btn btn-ghost btn--xs">View all →</a>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Member</th><th>Plan</th><th>Joined</th><th>Status</th><th>MRR</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="avatar" style="background:linear-gradient(135deg,#7c5cfc,#ff4d6d)">JM</div>
+                        <div class="user-cell__info">
+                          <div class="user-cell__name">Jordan M.</div>
+                          <div class="user-cell__email">jordan@wave.io</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--violet">Pro</span></td>
+                    <td class="mono" style="font-size:11px;color:var(--muted)">Mar 25</td>
+                    <td><span class="badge badge--green">Active</span></td>
+                    <td class="mono" style="color:var(--white)">$29</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="avatar" style="background:linear-gradient(135deg,#00d4c8,#7c5cfc)">SR</div>
+                        <div class="user-cell__info">
+                          <div class="user-cell__name">Sara R.</div>
+                          <div class="user-cell__email">sara@meta.com</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--amber">Team</span></td>
+                    <td class="mono" style="font-size:11px;color:var(--muted)">Mar 24</td>
+                    <td><span class="badge badge--green">Active</span></td>
+                    <td class="mono" style="color:var(--white)">$79</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="avatar" style="background:linear-gradient(135deg,#ffb830,#ff4d6d)">KL</div>
+                        <div class="user-cell__info">
+                          <div class="user-cell__name">Kai L.</div>
+                          <div class="user-cell__email">kai@drift.sh</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--muted">Free</span></td>
+                    <td class="mono" style="font-size:11px;color:var(--muted)">Mar 23</td>
+                    <td><span class="badge badge--rose">Churned</span></td>
+                    <td class="mono" style="color:var(--muted)">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="user-cell">
+                        <div class="avatar" style="background:linear-gradient(135deg,#c8ff00,#00d4c8)">NP</div>
+                        <div class="user-cell__info">
+                          <div class="user-cell__name">Nina P.</div>
+                          <div class="user-cell__email">nina@linear.app</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td><span class="badge badge--violet">Pro</span></td>
+                    <td class="mono" style="font-size:11px;color:var(--muted)">Mar 22</td>
+                    <td><span class="badge badge--green">Active</span></td>
+                    <td class="mono" style="color:var(--white)">$29</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card anim-fade-up anim-delay-2">
+              <div class="section-hd">
+                <span class="section-title">Activity</span>
+                <div class="live-dot"></div>
+              </div>
+              <div class="activity-list">
+                <div class="activity-item">
+                  <div class="activity-icon" style="background:rgba(200,255,0,0.1);color:var(--acid)">✓</div>
+                  <div class="activity-content">
+                    <div class="activity-content__title">New subscription</div>
+                    <div class="activity-content__meta">Jordan M. → Pro · 2m ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon" style="background:rgba(255,77,109,0.1);color:var(--rose)">!</div>
+                  <div class="activity-content">
+                    <div class="activity-content__title">Churn alert</div>
+                    <div class="activity-content__meta">Kai L. cancelled · 18m ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon" style="background:rgba(124,92,252,0.1);color:var(--violet)">↑</div>
+                  <div class="activity-content">
+                    <div class="activity-content__title">Plan upgrade</div>
+                    <div class="activity-content__meta">Sara R. → Team · 1h ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon" style="background:rgba(0,212,200,0.1);color:var(--cyan)">→</div>
+                  <div class="activity-content">
+                    <div class="activity-content__title">API key created</div>
+                    <div class="activity-content__meta">Nina P. · 2h ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon" style="background:rgba(255,184,48,0.1);color:var(--amber)">★</div>
+                  <div class="activity-content">
+                    <div class="activity-content__title">5-star review</div>
+                    <div class="activity-content__meta">Anonymous · 3h ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
